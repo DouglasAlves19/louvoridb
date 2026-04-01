@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Escala 2026 — Igreja de Deus Plano Piloto</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#1a5da8;--navyd:#0d3f7a;--navyl:#e8f0fc;--gold:#d4aa40;--red:#d93025;--redl:#fdecea;--green:#1a7a3c;--greenl:#e6f5ec;--ceia:#7b3fa0;--ceial:#f3eafc;--thu:#0d5c2e;--thul:#e6f4ec;--gray:#f4f7fb;--border:#d1d9e6;--text:#1a1a2e;--muted:#64748b}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Inter',sans-serif;background:var(--gray);color:var(--text);font-size:12px}
+header{background:var(--navy);padding:10px 14px;display:flex;align-items:center;gap:10px}
+.logo{width:38px;height:38px;flex-shrink:0}
+.htxt{flex:1}.htitle{font-size:13px;font-weight:700;color:#fff}.hsub{font-size:9px;color:rgba(255,255,255,.45);margin-top:2px}
+.hbadges{display:flex;gap:5px;margin-top:5px;flex-wrap:wrap}
+.hbadge{font-size:9px;font-weight:600;padding:1px 7px;border-radius:10px;border:1px solid rgba(212,170,64,.35);color:var(--gold)}
+.topbar{background:var(--navyd);display:flex;align-items:center;gap:8px;padding:0 14px;position:sticky;top:0;z-index:100;border-bottom:2px solid rgba(212,170,64,.2);flex-wrap:wrap}
+.tab{padding:9px 13px;font-size:11px;font-weight:500;color:rgba(255,255,255,.4);background:none;border:none;border-bottom:2px solid transparent;margin-bottom:-2px;cursor:pointer;transition:all .15s;white-space:nowrap}
+.tab:hover{color:rgba(255,255,255,.75)}.tab.active{color:#fff;border-bottom-color:var(--gold);font-weight:600}
+.topbar-right{margin-left:auto;display:flex;align-items:center;gap:8px;padding:6px 0;flex-wrap:wrap}
+.leg{display:flex;align-items:center;gap:3px;font-size:9px;color:rgba(255,255,255,.45)}
+.ld{width:7px;height:7px;border-radius:50%}.ld-ok{background:#1a7a3c}.ld-no{background:#d93025}.ld-pend{background:#94a3b8}
+.lsep{width:1px;height:10px;background:rgba(255,255,255,.15)}
+.save-btn{background:var(--gold);color:var(--navyd);border:none;border-radius:4px;padding:5px 12px;font-family:'Inter',sans-serif;font-size:10px;font-weight:700;cursor:pointer}
+.save-btn:hover{background:#e8c050}
+.view{display:none}.view.active{display:block}
+.tbl-wrap{overflow-x:auto;padding:10px 14px 60px}
+.mtitle{font-size:12px;font-weight:700;color:var(--navy);padding:14px 0 6px;display:flex;align-items:center;gap:8px}
+.mtitle::after{content:'';flex:1;height:1px;background:var(--border)}
+/* TABLE */
+table.sg{border-collapse:collapse;table-layout:fixed}
+table.sg th,table.sg td{border:1px solid var(--border);padding:0;vertical-align:top}
+table.sg .cr-h{width:62px;min-width:62px;background:var(--navyd);text-align:left;padding:4px 5px;font-size:8px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:rgba(255,255,255,.55);border-right:2px solid #1a3a6a}
+table.sg .ch{width:100px;min-width:100px;background:var(--navy);text-align:center;padding:0}
+table.sg .ch.thu{background:var(--thu)}
+table.sg .cr{width:62px;min-width:62px;background:#f0f4fb;color:var(--navy);font-size:8px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;padding:3px 5px;white-space:nowrap;border-right:2px solid #b8c8e0}
+table.sg .cr.vc{color:#4a6fa5}
+table.sg .cr.desc-rc{background:#fff8e6;color:#7a5c00;border-right:2px solid #e8d080}
+table.sg td.sc{width:100px;min-width:100px;background:#fff;padding:2px 3px}
+table.sg td.sc.ok{background:var(--greenl)}
+table.sg td.sc.no{background:var(--redl)}
+table.sg td.sc.mt{background:#f8faff;border-color:#e8edf4}
+table.sg td.sc.desc-cell{background:#fff8e6;padding:2px 3px;vertical-align:top}
+/* COLUMN HEADER INNER */
+.ch-inner{display:flex;flex-direction:column;align-items:center;gap:1px;padding:3px 2px}
+.ch-ceia{font-size:7px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;background:var(--ceia);color:#fff;padding:1px 5px;border-radius:3px;margin-bottom:1px;white-space:nowrap}
+.ch-type{font-size:7px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;background:rgba(255,255,255,.15);color:rgba(255,255,255,.8);padding:1px 4px;border-radius:3px;margin-bottom:1px;white-space:nowrap}
+.ch-date{font-size:11px;font-weight:700;color:#fff;line-height:1}
+.ch-day{font-size:7px;color:rgba(255,255,255,.45);margin-top:1px}
+/* SLOT */
+.ci{display:flex;flex-direction:column;gap:1px}
+.cn{font-size:9px;font-weight:600;color:var(--text);line-height:1.3;padding:1px 1px 0}
+.sc.ok .cn{color:var(--green)}.sc.no .cn{color:var(--red);text-decoration:line-through}
+.cb{display:flex;gap:2px;padding:1px}
+.bc,.ba{width:15px;height:15px;border-radius:2px;border:1px solid;font-size:8px;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:center;flex-shrink:0;background:#fff;padding:0;line-height:1;transition:background .1s,color .1s}
+.bc{border-color:#1a7a3c;color:#1a7a3c}.ba{border-color:#d93025;color:#d93025}
+.bc:hover,.sc.ok .bc{background:#1a7a3c;color:#fff}
+.ba:hover,.sc.no .ba{background:#d93025;color:#fff}
+.cs{display:none;padding:0 1px 2px}.sc.no .cs{display:block}
+.ss{width:100%;font-family:'Inter',sans-serif;font-size:8px;padding:2px 2px;border-radius:2px;border:1px solid #f0a0a0;background:#fff;color:var(--text);cursor:pointer;outline:none}
+.ss.ch2{border-color:var(--navy);background:var(--navyl);color:var(--navy);font-weight:700}
+/* DESCRIPTION CELL */
+.desc-input{width:100%;font-family:'Inter',sans-serif;font-size:8px;padding:2px 3px;border:none;background:transparent;color:#5a4a00;resize:none;min-height:36px;line-height:1.4;outline:none}
+.desc-input::placeholder{color:#b8a050;font-style:italic}
+/* RESUMO */
+.rw{padding:10px 14px 60px}
+.sr{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:14px}
+.sc2{background:#fff;border:1px solid var(--border);border-radius:6px;padding:8px 13px;min-width:80px}
+.sn{font-size:18px;font-weight:700;color:var(--navy);line-height:1}
+.sn.g{color:var(--green)}.sn.r{color:var(--red)}.sn.o{color:var(--gold)}.sn.m{color:var(--muted)}
+.sl{font-size:8px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.08em;margin-top:2px}
+.fr{display:flex;gap:5px;flex-wrap:wrap;margin-bottom:10px;align-items:center}
+.fl{font-size:9px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.1em}
+.fb{padding:3px 10px;border-radius:20px;border:1.5px solid var(--border);background:#fff;font-family:'Inter',sans-serif;font-size:9px;font-weight:500;cursor:pointer;color:var(--text)}
+.fb:hover{border-color:var(--navy)}.fb.active{background:var(--navy);color:#fff;border-color:var(--navy)}
+.rt{width:100%;border-collapse:collapse;background:#fff;border-radius:6px;overflow:hidden;box-shadow:0 1px 5px rgba(26,93,168,.08)}
+.rt thead tr{background:var(--navy)}
+.rt thead th{padding:7px 9px;font-size:8px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.6);text-align:left;white-space:nowrap}
+.rt thead th:first-child{color:var(--gold)}
+.rt tbody tr{border-bottom:1px solid var(--border)}
+.rt tbody tr:last-child{border-bottom:none}
+.rt tbody tr:hover{background:var(--gray)}
+.rt td{padding:6px 9px;vertical-align:middle}
+.rn{font-size:11px;font-weight:600}.rr{font-size:8px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.07em;display:block;margin-top:1px}
+.rcnt{font-size:15px;font-weight:700;text-align:center}.rcnt.g{color:var(--green)}.rcnt.r{color:var(--red)}.rcnt.m{color:var(--muted)}
+.tgs{display:flex;flex-wrap:wrap;gap:2px}
+.tg{font-size:8px;font-weight:500;padding:1px 5px;border-radius:8px;white-space:nowrap}
+.tok{background:var(--greenl);color:var(--green)}.tno{background:var(--redl);color:var(--red)}.tpd{background:#f1f5f9;color:#94a3b8}
+.toast{position:fixed;bottom:14px;right:14px;background:var(--green);color:#fff;padding:7px 14px;border-radius:6px;font-size:10px;font-weight:600;box-shadow:0 4px 14px rgba(0,0,0,.2);transform:translateY(50px);opacity:0;transition:all .25s cubic-bezier(.34,1.56,.64,1);z-index:9999}
+.toast.show{transform:translateY(0);opacity:1}
+</style>
+</head>
+<body>
+<header>
+  <svg class="logo" viewBox="0 0 60 60" xmlns="http://www.w3.org/2000/svg">
+    <circle cx="30" cy="30" r="29" fill="#1a5da8"/>
+    <path d="M47 28 A18 18 0 1 1 40 47" fill="none" stroke="white" stroke-width="4.5" stroke-linecap="round"/>
+    <rect x="27.5" y="13" width="5" height="25" rx="2" fill="white"/>
+    <rect x="19" y="22" width="22" height="5" rx="2" fill="white"/>
+    <path d="M30 7 C28 10.5 25 12.5 25 16.5 C25 19.8 27.2 22 30 22 C32.8 22 35 19.8 35 16.5 C35 12.5 32 10.5 30 7Z" fill="white"/>
+    <path d="M30 10 C28.8 12.5 27.2 14 27.2 16.5 C27.2 18.8 28.4 20 30 20 C31.6 20 32.8 18.8 32.8 16.5 C32.8 14 31.2 12.5 30 10Z" fill="#1a5da8"/>
+  </svg>
+  <div class="htxt">
+    <div class="htitle">Igreja de Deus Plano Piloto — Brasília</div>
+    <div class="hsub">Escala Musical 2026 · Domingos e Quintas em ordem cronológica</div>
+    <div class="hbadges">
+      <span class="hbadge">39 Domingos</span><span class="hbadge">40 Quintas-feiras</span>
+      <span class="hbadge">Abr–Dez 2026</span>
+      <span class="hbadge" style="border-color:rgba(123,63,160,.5);color:#c084fc">🍞 Santa Ceia = 1º Dom.</span>
+    </div>
+  </div>
+</header>
+<div class="topbar">
+  <button class="tab active" onclick="sw('escala',this)">📅 Escala Completa</button>
+  <button class="tab" onclick="sw('resumo',this)">📋 Resumo</button>
+  <div class="topbar-right">
+    <span class="leg"><span class="ld ld-ok"></span>Confirmado</span>
+    <span class="lsep"></span>
+    <span class="leg"><span class="ld ld-no"></span>Indisponível</span>
+    <span class="lsep"></span>
+    <span class="leg"><span class="ld ld-pend"></span>Pendente</span>
+    <button class="save-btn" onclick="saveAll()">💾 Salvar</button>
+  </div>
+</div>
+<div class="view active" id="view-escala"><div class="tbl-wrap" id="wrap-main"></div></div>
+<div class="view" id="view-resumo">
+  <div class="rw">
+    <div class="sr" id="sr"></div>
+    <div class="fr">
+      <span class="fl">Filtrar:</span>
+      <button class="fb active" onclick="setF('todos',this)">Todos</button>
+      <button class="fb" onclick="setF('Ministro',this)">Ministros</button>
+      <button class="fb" onclick="setF('Bateria',this)">Bateria</button>
+      <button class="fb" onclick="setF('Baixo',this)">Baixo</button>
+      <button class="fb" onclick="setF('Guitarra',this)">Guitarra</button>
+      <button class="fb" onclick="setF('Teclado',this)">Teclado</button>
+      <button class="fb" onclick="setF('Violão',this)">Violão</button>
+      <button class="fb" onclick="setF('Vocal',this)">Vocais</button>
+    </div>
+    <table class="rt"><thead><tr>
+      <th>Nome</th><th>Função</th>
+      <th style="text-align:center">✅</th><th style="text-align:center">❌</th>
+      <th>Datas</th>
+    </tr></thead><tbody id="rb"></tbody></table>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+<script>
+const SD=[{"date": "2026-04-02", "type": "thu", "Ministro": "Marlon", "Bateria": "Julian", "Baixo": "Emerson", "Guitarra": "Eduardo", "Teclado": "Noé", "Violão": "Jonathas"}, {"date": "2026-04-05", "type": "sun", "santa_ceia": true, "Ministro": "Heverton", "Bateria": "Douglas", "Baixo": "Riliz", "Guitarra": "Filipe", "Teclado": "Murillo", "Violão": "Marlon", "vozes": ["Rebeca", "Susy", "Evelyn", "Wellen"]}, {"date": "2026-04-09", "type": "thu", "Ministro": "Dirceu", "Bateria": "Rodrigo", "Baixo": "Rogerio", "Guitarra": "Eduardo", "Teclado": "Murillo", "Violão": "Jonathas"}, {"date": "2026-04-12", "type": "sun", "santa_ceia": false, "Ministro": "Sarah", "Bateria": "Julian", "Baixo": "Emerson", "Guitarra": "Filipe", "Teclado": "Tuta", "Violão": "Murillo", "vozes": ["Murillo", "Lisandra", "Bruna", "Rebeca"]}, {"date": "2026-04-16", "type": "thu", "Ministro": "Dirceu", "Bateria": "Douglas", "Baixo": "Riliz", "Guitarra": "Eduardo", "Teclado": "Noé", "Violão": "Marlon"}, {"date": "2026-04-19", "type": "sun", "santa_ceia": false, "Ministro": "Heverton", "Bateria": "Rodrigo", "Baixo": "Rogerio", "Guitarra": "Filipe", "Teclado": "Murillo", "Violão": "Jonathas", "vozes": ["Susy", "Evelyn", "Wellen", "Lisandra"]}, {"date": "2026-04-23", "type": "thu", "Ministro": "Sarah", "Bateria": "Julian", "Baixo": "Emerson", "Guitarra": "Eduardo", "Teclado": "Murillo", "Violão": "Riliz"}, {"date": "2026-04-26", "type": "sun", "santa_ceia": false, "Ministro": "Heverton", "Bateria": "Douglas", "Baixo": "Rogerio", "Guitarra": "Filipe", "Teclado": "Tuta", "Violão": "Murillo", "vozes": ["Murillo", "Bruna", "Rebeca", "Susy"]}, {"date": "2026-04-30", "type": "thu", "Ministro": "Dirceu", "Bateria": "Rodrigo", "Baixo": "Jonathas", "Guitarra": "Eduardo", "Teclado": "Noé", "Violão": "Marlon"}, {"date": "2026-05-03", "type": "sun", "santa_ceia": true, "Ministro": "Sarah", "Bateria": "Julian", "Baixo": "Emerson", "Guitarra": "Filipe", "Teclado": "Murillo", "Violão": "Riliz", "vozes": ["Evelyn", "Wellen", "Lisandra", "Bruna"]}, {"date": "2026-05-07", "type": "thu", "Ministro": "Dirceu", "Bateria": "Douglas", "Baixo": "Rogerio", "Guitarra": "Eduardo", "Teclado": "Murillo", "Violão": "Marlon"}, {"date": "2026-05-10", "type": "sun", "santa_ceia": false, "Ministro": "Heverton", "Bateria": "Rodrigo", "Baixo": "Jonathas", "Guitarra": "Filipe", "Teclado": "Tuta", "Violão": "Murillo", "vozes": ["Murillo", "Rebeca", "Susy", "Evelyn"]}, {"date": "2026-05-14", "type": "thu", "Ministro": "Sarah", "Bateria": "Julian", "Baixo": "Emerson", "Guitarra": "Eduardo", "Teclado": "Noé", "Violão": "Riliz"}, {"date": "2026-05-17", "type": "sun", "santa_ceia": false, "Ministro": "Heverton", "Bateria": "Douglas", "Baixo": "Rogerio", "Guitarra": "Filipe", "Teclado": "Murillo", "Violão": "Marlon", "vozes": ["Wellen", "Lisandra", "Bruna", "Rebeca"]}, {"date": "2026-05-21", "type": "thu", "Ministro": "Dirceu", "Bateria": "Rodrigo", "Baixo": "Jonathas", "Guitarra": "Eduardo", "Teclado": "Murillo", "Violão": "Riliz"}, {"date": "2026-05-24", "type": "sun", "santa_ceia": false, "Ministro": "Sarah", "Bateria": "Julian", "Baixo": "Emerson", "Guitarra": "Filipe", "Teclado": "Tuta", "Violão": "Murillo", "vozes": ["Murillo", "Susy", "Evelyn", "Wellen"]}, {"date": "2026-05-28", "type": "thu", "Ministro": "Dirceu", "Bateria": "Douglas", "Baixo": "Rogerio", "Guitarra": "Eduardo", "Teclado": "Noé", "Violão": "Marlon"}, {"date": "2026-05-31", "type": "sun", "santa_ceia": false, "Ministro": "Heverton", "Bateria": "Rodrigo", "Baixo": "Jonathas", "Guitarra": "Filipe", "Teclado": "Murillo", "Violão": "Riliz", "vozes": ["Lisandra", "Bruna", "Rebeca", "Susy"]}, {"date": "2026-06-04", "type": "thu", "Ministro": "Sarah", "Bateria": "Julian", "Baixo": "Emerson", "Guitarra": "Eduardo", "Teclado": "Murillo", "Violão": "Marlon"}, {"date": "2026-06-07", "type": "sun", "santa_ceia": true, "Ministro": "Heverton", "Bateria": "Douglas", "Baixo": "Rogerio", "Guitarra": "Filipe", "Teclado": "Tuta", "Violão": "Murillo", "vozes": ["Murillo", "Evelyn", "Wellen", "Lisandra"]}, {"date": "2026-06-11", "type": "thu", "Ministro": "Dirceu", "Bateria": "Rodrigo", "Baixo": "Jonathas", "Guitarra": "Eduardo", "Teclado": "Noé", "Violão": "Riliz"}, {"date": "2026-06-14", "type": "sun", "santa_ceia": false, "Ministro": "Sarah", "Bateria": "Julian", "Baixo": "Emerson", "Guitarra": "Filipe", "Teclado": "Murillo", "Violão": "Marlon", "vozes": ["Bruna", "Rebeca", "Susy", "Evelyn"]}, {"date": "2026-06-18", "type": "thu", "Ministro": "Dirceu", "Bateria": "Douglas", "Baixo": "Rogerio", "Guitarra": "Eduardo", "Teclado": "Murillo", "Violão": "Jonathas"}, {"date": "2026-06-21", "type": "sun", "santa_ceia": false, "Ministro": "Heverton", "Bateria": "Rodrigo", "Baixo": "Riliz", "Guitarra": "Filipe", "Teclado": "Tuta", "Violão": "Murillo", "vozes": ["Murillo", "Wellen", "Lisandra", "Bruna"]}, {"date": "2026-06-25", "type": "thu", "Ministro": "Sarah", "Bateria": "Julian", "Baixo": "Emerson", "Guitarra": "Eduardo", "Teclado": "Noé", "Violão": "Marlon"}, {"date": "2026-06-28", "type": "sun", "santa_ceia": false, "Ministro": "Heverton", "Bateria": "Douglas", "Baixo": "Rogerio", "Guitarra": "Filipe", "Teclado": "Murillo", "Violão": "Jonathas", "vozes": ["Rebeca", "Susy", "Evelyn", "Wellen"]}, {"date": "2026-07-02", "type": "thu", "Ministro": "Dirceu", "Bateria": "Rodrigo", "Baixo": "Riliz", "Guitarra": "Eduardo", "Teclado": "Murillo", "Violão": "Marlon"}, {"date": "2026-07-05", "type": "sun", "santa_ceia": true, "Ministro": "Sarah", "Bateria": "Julian", "Baixo": "Emerson", "Guitarra": "Filipe", "Teclado": "Tuta", "Violão": "Murillo", "vozes": ["Murillo", "Lisandra", "Bruna", "Rebeca"]}, {"date": "2026-07-09", "type": "thu", "Ministro": "Dirceu", "Bateria": "Douglas", "Baixo": "Rogerio", "Guitarra": "Eduardo", "Teclado": "Noé", "Violão": "Jonathas"}, {"date": "2026-07-12", "type": "sun", "santa_ceia": false, "Ministro": "Heverton", "Bateria": "Rodrigo", "Baixo": "Riliz", "Guitarra": "Filipe", "Teclado": "Murillo", "Violão": "Marlon", "vozes": ["Susy", "Evelyn", "Wellen", "Lisandra"]}, {"date": "2026-07-16", "type": "thu", "Ministro": "Sarah", "Bateria": "Julian", "Baixo": "Emerson", "Guitarra": "Eduardo", "Teclado": "Murillo", "Violão": "Jonathas"}, {"date": "2026-07-19", "type": "sun", "santa_ceia": false, "Ministro": "Heverton", "Bateria": "Douglas", "Baixo": "Rogerio", "Guitarra": "Filipe", "Teclado": "Tuta", "Violão": "Murillo", "vozes": ["Murillo", "Bruna", "Rebeca", "Susy"]}, {"date": "2026-07-23", "type": "thu", "Ministro": "Dirceu", "Bateria": "Rodrigo", "Baixo": "Riliz", "Guitarra": "Eduardo", "Teclado": "Noé", "Violão": "Marlon"}, {"date": "2026-07-26", "type": "sun", "santa_ceia": false, "Ministro": "Sarah", "Bateria": "Julian", "Baixo": "Emerson", "Guitarra": "Filipe", "Teclado": "Murillo", "Violão": "Jonathas", "vozes": ["Evelyn", "Wellen", "Lisandra", "Bruna"]}, {"date": "2026-07-30", "type": "thu", "Ministro": "Dirceu", "Bateria": "Douglas", "Baixo": "Rogerio", "Guitarra": "Eduardo", "Teclado": "Murillo", "Violão": "Riliz"}, {"date": "2026-08-02", "type": "sun", "santa_ceia": true, "Ministro": "Heverton", "Bateria": "Rodrigo", "Baixo": "Emerson", "Guitarra": "Filipe", "Teclado": "Tuta", "Violão": "Murillo", "vozes": ["Murillo", "Rebeca", "Susy", "Evelyn"]}, {"date": "2026-08-06", "type": "thu", "Ministro": "Sarah", "Bateria": "Julian", "Baixo": "Rogerio", "Guitarra": "Eduardo", "Teclado": "Noé", "Violão": "Marlon"}, {"date": "2026-08-09", "type": "sun", "santa_ceia": false, "Ministro": "Heverton", "Bateria": "Douglas", "Baixo": "Jonathas", "Guitarra": "Filipe", "Teclado": "Murillo", "Violão": "Riliz", "vozes": ["Wellen", "Lisandra", "Bruna", "Rebeca"]}, {"date": "2026-08-13", "type": "thu", "Ministro": "Dirceu", "Bateria": "Rodrigo", "Baixo": "Emerson", "Guitarra": "Eduardo", "Teclado": "Murillo", "Violão": "Marlon"}, {"date": "2026-08-16", "type": "sun", "santa_ceia": false, "Ministro": "Sarah", "Bateria": "Julian", "Baixo": "Rogerio", "Guitarra": "Filipe", "Teclado": "Tuta", "Violão": "Murillo", "vozes": ["Murillo", "Susy", "Evelyn", "Wellen"]}, {"date": "2026-08-20", "type": "thu", "Ministro": "Dirceu", "Bateria": "Douglas", "Baixo": "Jonathas", "Guitarra": "Eduardo", "Teclado": "Noé", "Violão": "Riliz"}, {"date": "2026-08-23", "type": "sun", "santa_ceia": false, "Ministro": "Heverton", "Bateria": "Rodrigo", "Baixo": "Emerson", "Guitarra": "Filipe", "Teclado": "Murillo", "Violão": "Marlon", "vozes": ["Lisandra", "Bruna", "Rebeca", "Susy"]}, {"date": "2026-08-27", "type": "thu", "Ministro": "Sarah", "Bateria": "Julian", "Baixo": "Rogerio", "Guitarra": "Eduardo", "Teclado": "Murillo", "Violão": "Jonathas"}, {"date": "2026-08-30", "type": "sun", "santa_ceia": false, "Ministro": "Heverton", "Bateria": "Douglas", "Baixo": "Riliz", "Guitarra": "Filipe", "Teclado": "Tuta", "Violão": "Murillo", "vozes": ["Murillo", "Evelyn", "Wellen", "Lisandra"]}, {"date": "2026-09-03", "type": "thu", "Ministro": "Dirceu", "Bateria": "Rodrigo", "Baixo": "Emerson", "Guitarra": "Eduardo", "Teclado": "Noé", "Violão": "Marlon"}, {"date": "2026-09-06", "type": "sun", "santa_ceia": true, "Ministro": "Sarah", "Bateria": "Julian", "Baixo": "Rogerio", "Guitarra": "Filipe", "Teclado": "Murillo", "Violão": "Jonathas", "vozes": ["Bruna", "Rebeca", "Susy", "Evelyn"]}, {"date": "2026-09-10", "type": "thu", "Ministro": "Dirceu", "Bateria": "Douglas", "Baixo": "Riliz", "Guitarra": "Eduardo", "Teclado": "Murillo", "Violão": "Marlon"}, {"date": "2026-09-13", "type": "sun", "santa_ceia": false, "Ministro": "Heverton", "Bateria": "Rodrigo", "Baixo": "Emerson", "Guitarra": "Filipe", "Teclado": "Tuta", "Violão": "Murillo", "vozes": ["Murillo", "Wellen", "Lisandra", "Bruna"]}, {"date": "2026-09-17", "type": "thu", "Ministro": "Sarah", "Bateria": "Julian", "Baixo": "Rogerio", "Guitarra": "Eduardo", "Teclado": "Noé", "Violão": "Jonathas"}, {"date": "2026-09-20", "type": "sun", "santa_ceia": false, "Ministro": "Heverton", "Bateria": "Douglas", "Baixo": "Riliz", "Guitarra": "Filipe", "Teclado": "Murillo", "Violão": "Marlon", "vozes": ["Rebeca", "Susy", "Evelyn", "Wellen"]}, {"date": "2026-09-24", "type": "thu", "Ministro": "Dirceu", "Bateria": "Rodrigo", "Baixo": "Emerson", "Guitarra": "Eduardo", "Teclado": "Murillo", "Violão": "Jonathas"}, {"date": "2026-09-27", "type": "sun", "santa_ceia": false, "Ministro": "Sarah", "Bateria": "Julian", "Baixo": "Rogerio", "Guitarra": "Filipe", "Teclado": "Tuta", "Violão": "Murillo", "vozes": ["Murillo", "Lisandra", "Bruna", "Rebeca"]}, {"date": "2026-10-01", "type": "thu", "Ministro": "Dirceu", "Bateria": "Douglas", "Baixo": "Riliz", "Guitarra": "Eduardo", "Teclado": "Noé", "Violão": "Marlon"}, {"date": "2026-10-04", "type": "sun", "santa_ceia": true, "Ministro": "Heverton", "Bateria": "Rodrigo", "Baixo": "Emerson", "Guitarra": "Filipe", "Teclado": "Murillo", "Violão": "Jonathas", "vozes": ["Susy", "Evelyn", "Wellen", "Lisandra"]}, {"date": "2026-10-08", "type": "thu", "Ministro": "Sarah", "Bateria": "Julian", "Baixo": "Rogerio", "Guitarra": "Eduardo", "Teclado": "Murillo", "Violão": "Riliz"}, {"date": "2026-10-11", "type": "sun", "santa_ceia": false, "Ministro": "Heverton", "Bateria": "Douglas", "Baixo": "Emerson", "Guitarra": "Filipe", "Teclado": "Tuta", "Violão": "Murillo", "vozes": ["Murillo", "Bruna", "Rebeca", "Susy"]}, {"date": "2026-10-15", "type": "thu", "Ministro": "Dirceu", "Bateria": "Rodrigo", "Baixo": "Rogerio", "Guitarra": "Eduardo", "Teclado": "Noé", "Violão": "Marlon"}, {"date": "2026-10-18", "type": "sun", "santa_ceia": false, "Ministro": "Sarah", "Bateria": "Julian", "Baixo": "Jonathas", "Guitarra": "Filipe", "Teclado": "Murillo", "Violão": "Riliz", "vozes": ["Evelyn", "Wellen", "Lisandra", "Bruna"]}, {"date": "2026-10-22", "type": "thu", "Ministro": "Dirceu", "Bateria": "Douglas", "Baixo": "Emerson", "Guitarra": "Eduardo", "Teclado": "Murillo", "Violão": "Marlon"}, {"date": "2026-10-25", "type": "sun", "santa_ceia": false, "Ministro": "Heverton", "Bateria": "Rodrigo", "Baixo": "Rogerio", "Guitarra": "Filipe", "Teclado": "Tuta", "Violão": "Murillo", "vozes": ["Murillo", "Rebeca", "Susy", "Evelyn"]}, {"date": "2026-10-29", "type": "thu", "Ministro": "Sarah", "Bateria": "Julian", "Baixo": "Jonathas", "Guitarra": "Eduardo", "Teclado": "Noé", "Violão": "Riliz"}, {"date": "2026-11-01", "type": "sun", "santa_ceia": true, "Ministro": "Heverton", "Bateria": "Douglas", "Baixo": "Emerson", "Guitarra": "Filipe", "Teclado": "Murillo", "Violão": "Marlon", "vozes": ["Wellen", "Lisandra", "Bruna", "Rebeca"]}, {"date": "2026-11-05", "type": "thu", "Ministro": "Dirceu", "Bateria": "Rodrigo", "Baixo": "Rogerio", "Guitarra": "Eduardo", "Teclado": "Murillo", "Violão": "Jonathas"}, {"date": "2026-11-08", "type": "sun", "santa_ceia": false, "Ministro": "Sarah", "Bateria": "Julian", "Baixo": "Riliz", "Guitarra": "Filipe", "Teclado": "Tuta", "Violão": "Murillo", "vozes": ["Murillo", "Susy", "Evelyn", "Wellen"]}, {"date": "2026-11-12", "type": "thu", "Ministro": "Dirceu", "Bateria": "Douglas", "Baixo": "Emerson", "Guitarra": "Eduardo", "Teclado": "Noé", "Violão": "Marlon"}, {"date": "2026-11-15", "type": "sun", "santa_ceia": false, "Ministro": "Heverton", "Bateria": "Rodrigo", "Baixo": "Rogerio", "Guitarra": "Filipe", "Teclado": "Murillo", "Violão": "Jonathas", "vozes": ["Lisandra", "Bruna", "Rebeca", "Susy"]}, {"date": "2026-11-19", "type": "thu", "Ministro": "Sarah", "Bateria": "Julian", "Baixo": "Riliz", "Guitarra": "Eduardo", "Teclado": "Murillo", "Violão": "Marlon"}, {"date": "2026-11-22", "type": "sun", "santa_ceia": false, "Ministro": "Heverton", "Bateria": "Douglas", "Baixo": "Emerson", "Guitarra": "Filipe", "Teclado": "Tuta", "Violão": "Murillo", "vozes": ["Murillo", "Evelyn", "Wellen", "Lisandra"]}, {"date": "2026-11-26", "type": "thu", "Ministro": "Dirceu", "Bateria": "Rodrigo", "Baixo": "Rogerio", "Guitarra": "Eduardo", "Teclado": "Noé", "Violão": "Jonathas"}, {"date": "2026-11-29", "type": "sun", "santa_ceia": false, "Ministro": "Sarah", "Bateria": "Julian", "Baixo": "Riliz", "Guitarra": "Filipe", "Teclado": "Murillo", "Violão": "Marlon", "vozes": ["Bruna", "Rebeca", "Susy", "Evelyn"]}, {"date": "2026-12-03", "type": "thu", "Ministro": "Dirceu", "Bateria": "Douglas", "Baixo": "Emerson", "Guitarra": "Eduardo", "Teclado": "Murillo", "Violão": "Jonathas"}, {"date": "2026-12-06", "type": "sun", "santa_ceia": true, "Ministro": "Heverton", "Bateria": "Rodrigo", "Baixo": "Rogerio", "Guitarra": "Filipe", "Teclado": "Tuta", "Violão": "Murillo", "vozes": ["Murillo", "Wellen", "Lisandra", "Bruna"]}, {"date": "2026-12-10", "type": "thu", "Ministro": "Sarah", "Bateria": "Julian", "Baixo": "Riliz", "Guitarra": "Eduardo", "Teclado": "Noé", "Violão": "Marlon"}, {"date": "2026-12-13", "type": "sun", "santa_ceia": false, "Ministro": "Heverton", "Bateria": "Douglas", "Baixo": "Emerson", "Guitarra": "Filipe", "Teclado": "Murillo", "Violão": "Jonathas", "vozes": ["Rebeca", "Susy", "Evelyn", "Wellen"]}, {"date": "2026-12-17", "type": "thu", "Ministro": "Dirceu", "Bateria": "Rodrigo", "Baixo": "Rogerio", "Guitarra": "Eduardo", "Teclado": "Murillo", "Violão": "Riliz"}, {"date": "2026-12-20", "type": "sun", "santa_ceia": false, "Ministro": "Sarah", "Bateria": "Julian", "Baixo": "Emerson", "Guitarra": "Filipe", "Teclado": "Tuta", "Violão": "Murillo", "vozes": ["Murillo", "Lisandra", "Bruna", "Rebeca"]}, {"date": "2026-12-24", "type": "thu", "Ministro": "Dirceu", "Bateria": "Douglas", "Baixo": "Rogerio", "Guitarra": "Eduardo", "Teclado": "Noé", "Violão": "Marlon"}, {"date": "2026-12-27", "type": "sun", "santa_ceia": false, "Ministro": "Heverton", "Bateria": "Rodrigo", "Baixo": "Jonathas", "Guitarra": "Filipe", "Teclado": "Murillo", "Violão": "Riliz", "vozes": ["Susy", "Evelyn", "Wellen", "Lisandra"]}, {"date": "2026-12-31", "type": "thu", "Ministro": "Sarah", "Bateria": "Julian", "Baixo": "Emerson", "Guitarra": "Eduardo", "Teclado": "Murillo", "Violão": "Marlon"}];
+
+const SUBS={Ministro:["Marlon","Jonathas","Dirceu","Heverton","Sarah"],Bateria:["Douglas","Julian","Rodrigo"],BateriaQui:["Julian","Douglas","Rodrigo"],Baixo:["Emerson","Jonathas","Riliz","Filipe","Rogerio"],Guitarra:["Eduardo","Filipe"],Teclado:["Noé","Murillo","Tuta"],TecladoQui:["Noé","Murillo"],Violão:["Murillo","Marlon","Jonathas","Riliz"],ViolãoQui:["Marlon","Jonathas","Riliz"],Vocal:["Rebeca","Susy","Evelyn","Murillo","Wellen","Lisandra","Bruna","Douglas"]};
+const MONTHS=["Janeiro","Fevereiro","Março","Abril","Maio","Junho","Julho","Agosto","Setembro","Outubro","Novembro","Dezembro"];
+const MS=["Jan","Fev","Mar","Abr","Mai","Jun","Jul","Ago","Set","Out","Nov","Dez"];
+const ROLES=["Ministro","Bateria","Baixo","Guitarra","Teclado","Violão"];
+
+let ST={},DESC={};
+const K=(t,d,r,n)=>`${t}|${d}|${r}|${n}`;
+const cid=k=>'c_'+k.replace(/\|/g,'_');
+const sid=k=>'s_'+k.replace(/\|/g,'_');
+function load(){try{const r=localStorage.getItem('iddpp26v3');if(r){const p=JSON.parse(r);ST=p.st||{};DESC=p.desc||{};}}catch(e){}}
+function save(){localStorage.setItem('iddpp26v3',JSON.stringify({st:ST,desc:DESC}));}
+
+function buildGrid(){
+  const wrap=document.getElementById('wrap-main');
+  wrap.innerHTML='';
+  const byM={};
+  SD.forEach(e=>{const m=+e.date.split('-')[1]-1;(byM[m]=byM[m]||[]).push(e);});
+
+  Object.keys(byM).forEach(m=>{
+    const evs=byM[m];
+    const mt=document.createElement('div');
+    mt.className='mtitle';mt.textContent=MONTHS[m];
+    wrap.appendChild(mt);
+
+    const tbl=document.createElement('table');
+    tbl.className='sg';
+    const thead=tbl.createTHead();
+    const hr=thead.insertRow();
+
+    // Role header col
+    const th0=document.createElement('th');
+    th0.className='cr-h';th0.textContent='Função';hr.appendChild(th0);
+
+    evs.forEach(e=>{
+      const d=new Date(e.date+'T12:00:00');
+      const th=document.createElement('th');
+      th.className='ch'+(e.type==='thu'?' thu':'');
+      const ceiaHtml=e.santa_ceia?'<span class="ch-ceia">🍞 Santa Ceia</span>':'';
+      const typeHtml=e.type==='thu'?'<span class="ch-type">Quinta</span>':'<span class="ch-type">Domingo</span>';
+      th.innerHTML=`<div class="ch-inner">${ceiaHtml}${typeHtml}<span class="ch-date">${String(d.getDate()).padStart(2,'0')}/${MS[d.getMonth()]}</span><span class="ch-day">${d.toLocaleDateString('pt-BR',{weekday:'short'})}</span></div>`;
+      hr.appendChild(th);
+    });
+
+    const tb=tbl.createTBody();
+
+    // DESCRIPTION ROW
+    const descRow=tb.insertRow();
+    const rdescCell=descRow.insertCell();
+    rdescCell.className='cr desc-rc';rdescCell.innerHTML='📝 Desc.';
+    evs.forEach(e=>{
+      const td=descRow.insertCell();
+      td.className='sc desc-cell';
+      const dk=`desc|${e.date}`;
+      const val=DESC[dk]||'';
+      td.innerHTML=`<textarea class="desc-input" id="desc_${e.date}" placeholder="Playlist, músicas..." onchange="setDesc('${e.date}',this.value)">${val}</textarea>`;
+    });
+
+    // INSTRUMENT + VOCAL ROWS
+    const isSun=(e)=>e.type==='sun';
+    const rows=evs.some(isSun)
+      ?[{r:'Ministro'},{r:'Bateria'},{r:'Baixo'},{r:'Guitarra'},{r:'Teclado'},{r:'Violão'},{r:'Vocal 1',vi:0},{r:'Vocal 2',vi:1},{r:'Vocal 3',vi:2},{r:'Vocal 4',vi:3}]
+      :[{r:'Ministro'},{r:'Bateria'},{r:'Baixo'},{r:'Guitarra'},{r:'Teclado'},{r:'Violão'}];
+
+    // Check if mixed (some sun some thu in same month — always true here since mixed)
+    // Use per-event row detection
+    const allRows=[{r:'Ministro'},{r:'Bateria'},{r:'Baixo'},{r:'Guitarra'},{r:'Teclado'},{r:'Violão'},{r:'Vocal 1',vi:0},{r:'Vocal 2',vi:1},{r:'Vocal 3',vi:2},{r:'Vocal 4',vi:3}];
+
+    allRows.forEach(rd=>{
+      const tr=tb.insertRow();
+      const rc=tr.insertCell();
+      rc.className='cr'+(rd.vi!==undefined?' vc':'');
+      rc.textContent=rd.r;
+
+      evs.forEach(e=>{
+        const td=tr.insertCell();
+        // vocal rows only exist for sundays
+        if(rd.vi!==undefined && e.type==='thu'){td.className='sc mt';return;}
+
+        let name,rk,pool;
+        if(rd.vi!==undefined){
+          name=e.vozes?e.vozes[rd.vi]:null;
+          rk=`Vocal${rd.vi+1}`;
+          pool=SUBS.Vocal;
+        } else {
+          name=e[rd.r];
+          rk=rd.r;
+          if(rd.r==='Bateria') pool=e.type==='thu'?SUBS.BateriaQui:SUBS.Bateria;
+          else if(rd.r==='Teclado') pool=e.type==='thu'?SUBS.TecladoQui:SUBS.Teclado;
+          else if(rd.r==='Violão') pool=e.type==='thu'?SUBS.ViolãoQui:SUBS.Violão;
+          else pool=SUBS[rd.r];
+        }
+        if(!name){td.className='sc mt';return;}
+
+        const k=K(e.type,e.date,rk,name);
+        const st=ST[k]||{status:'pending',sub:''};
+        td.className='sc'+(st.status==='confirmed'?' ok':st.status==='absent'?' no':'');
+        td.id=cid(k);
+        const opts=(pool||[]).filter(p=>p!==name).map(p=>`<option value="${p}">${p}</option>`).join('');
+        const ke=k.replace(/'/g,"\\'");
+        td.innerHTML=`<div class="ci">
+          <div class="cn">${name}</div>
+          <div class="cb">
+            <button class="bc" title="Confirmar" onclick="tog('${ke}','confirmed')">✓</button>
+            <button class="ba" title="Não posso" onclick="tog('${ke}','absent')">✕</button>
+          </div>
+          <div class="cs">
+            <select class="ss${st.sub?' ch2':''}" id="${sid(k)}" onchange="setSub('${ke}',this)">
+              <option value="">— sub —</option>${opts}
+            </select>
+          </div>
+        </div>`;
+        if(st.sub){setTimeout(()=>{const s=document.getElementById(sid(k));if(s){s.value=st.sub;s.className='ss ch2';}},20);}
+      });
+    });
+    wrap.appendChild(tbl);
+  });
+
+  // Restore descriptions
+  Object.keys(DESC).forEach(dk=>{
+    const date=dk.replace('desc|','');
+    const el=document.getElementById('desc_'+date);
+    if(el) el.value=DESC[dk];
+  });
+}
+
+function setDesc(date,val){DESC[`desc|${date}`]=val;}
+function tog(k,ns){
+  if(!ST[k])ST[k]={status:'pending',sub:''};
+  ST[k].status=ST[k].status===ns?'pending':ns;
+  if(ST[k].status!=='absent')ST[k].sub='';
+  const el=document.getElementById(cid(k));
+  if(el){const s=ST[k].status;el.className='sc'+(s==='confirmed'?' ok':s==='absent'?' no':'');}
+}
+function setSub(k,sel){if(!ST[k])ST[k]={status:'absent',sub:''};ST[k].sub=sel.value;sel.className=sel.value?'ss ch2':'ss';}
+
+const PL=[
+  {n:"Marlon",r:"Ministro",g:"Ministro"},{n:"Jonathas",r:"Ministro",g:"Ministro"},
+  {n:"Dirceu",r:"Ministro (qui)",g:"Ministro"},{n:"Heverton",r:"Ministro (dom)",g:"Ministro"},{n:"Sarah",r:"Ministro",g:"Ministro"},
+  {n:"Bruno",r:"Bateria (dom)",g:"Bateria"},{n:"Douglas",r:"Bateria",g:"Bateria"},{n:"Julian",r:"Bateria",g:"Bateria"},{n:"Rodrigo",r:"Bateria",g:"Bateria"},
+  {n:"Emerson",r:"Baixo",g:"Baixo"},{n:"Riliz",r:"Baixo/Violão",g:"Baixo"},{n:"Filipe",r:"Baixo/Guitarra",g:"Baixo"},{n:"Rogerio",r:"Baixo",g:"Baixo"},
+  {n:"Eduardo",r:"Guitarra",g:"Guitarra"},{n:"Noé",r:"Teclado",g:"Teclado"},{n:"Murillo",r:"Teclado/Violão",g:"Teclado"},{n:"Tuta",r:"Teclado",g:"Teclado"},
+  {n:"Rebeca",r:"Vocal",g:"Vocal"},{n:"Susy",r:"Vocal",g:"Vocal"},{n:"Evelyn",r:"Vocal",g:"Vocal"},
+  {n:"Wellen",r:"Vocal",g:"Vocal"},{n:"Lisandra",r:"Vocal",g:"Vocal"},{n:"Bruna",r:"Vocal",g:"Vocal"},
+];
+function allK(){
+  const o=[];
+  SD.forEach(e=>{
+    ROLES.forEach(r=>{if(e[r])o.push({k:K(e.type,e.date,r,e[r]),type:e.type,date:e.date,role:r,name:e[r]});});
+    (e.vozes||[]).forEach((n,i)=>o.push({k:K(e.type,e.date,`Vocal${i+1}`,n),type:e.type,date:e.date,role:`Vocal${i+1}`,name:n}));
+  });
+  return o;
+}
+let cF='todos';
+function renderR(){
+  const ak=allK();
+  const tot=ak.length,conf=ak.filter(x=>(ST[x.k]||{}).status==='confirmed').length,abs=ak.filter(x=>(ST[x.k]||{}).status==='absent').length,subs=ak.filter(x=>(ST[x.k]||{}).sub).length,pend=tot-conf-abs;
+  document.getElementById('sr').innerHTML=`
+    <div class="sc2"><div class="sn">${tot}</div><div class="sl">Total</div></div>
+    <div class="sc2"><div class="sn g">${conf}</div><div class="sl">Confirmados</div></div>
+    <div class="sc2"><div class="sn r">${abs}</div><div class="sl">Indisponíveis</div></div>
+    <div class="sc2"><div class="sn o">${subs}</div><div class="sl">Com substituto</div></div>
+    <div class="sc2"><div class="sn m">${pend}</div><div class="sl">Pendentes</div></div>`;
+  const tb=document.getElementById('rb');tb.innerHTML='';
+  PL.filter(p=>cF==='todos'||p.g===cF).forEach(p=>{
+    const sl=ak.filter(x=>x.name===p.n);if(!sl.length)return;
+    const c=sl.filter(x=>(ST[x.k]||{}).status==='confirmed'),a=sl.filter(x=>(ST[x.k]||{}).status==='absent'),pn=sl.filter(x=>!['confirmed','absent'].includes((ST[x.k]||{}).status));
+    const mk=(x,cls)=>{const d=new Date(x.date+'T12:00:00');const sub=(ST[x.k]||{}).sub;return`<span class="tg ${cls}">${d.getDate()}/${MS[d.getMonth()]}(${x.type==='sun'?'D':'Q'})${sub?'→'+sub:''}</span>`;};
+    const tr=document.createElement('tr');
+    tr.innerHTML=`<td><span class="rn">${p.n}</span><span class="rr">${p.r}</span></td><td><span class="rr">${p.g}</span></td><td class="rcnt g">${c.length||'-'}</td><td class="rcnt r">${a.length||'-'}</td><td><div class="tgs">${c.map(x=>mk(x,'tok')).join('')}${a.map(x=>mk(x,'tno')).join('')}${pn.map(x=>mk(x,'tpd')).join('')}</div></td>`;
+    tb.appendChild(tr);
+  });
+}
+function setF(f,btn){cF=f;document.querySelectorAll('.fb').forEach(b=>b.classList.remove('active'));btn.classList.add('active');renderR();}
+function sw(t,btn){document.querySelectorAll('.view').forEach(v=>v.classList.remove('active'));document.querySelectorAll('.tab').forEach(b=>b.classList.remove('active'));document.getElementById('view-'+t).classList.add('active');btn.classList.add('active');if(t==='resumo')renderR();}
+function saveAll(){save();showToast('💾 Salvo com sucesso!');}
+function showToast(m){const t=document.getElementById('toast');t.textContent=m;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2200);}
+load();buildGrid();
+</script>
+</body>
+</html>
